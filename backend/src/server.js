@@ -1,17 +1,15 @@
 import "dotenv/config";
+import { APP_CONFIG } from "./config/app.config.js";
 import { connectDb } from "./config/db.js";
 import { seedDatabase } from "./seed/seedData.js";
 import { createApp } from "./app.js";
 
-const PORT = Number(process.env.PORT || 5000);
-const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/mediStock";
-
-await connectDb(MONGO_URI);
+await connectDb(APP_CONFIG.mongoUri);
 const seeded = await seedDatabase();
 if (seeded) console.log("Initial MediStock seed inserted into MongoDB");
 
 const app = createApp();
-app.listen(PORT, () => {
-  console.log(`MediStock Express API listening on http://localhost:${PORT}/api/v1`);
-  console.log(`Connected to MongoDB: ${MONGO_URI}`);
+app.listen(APP_CONFIG.port, () => {
+  console.log(`MediStock Express API listening on http://localhost:${APP_CONFIG.port}${APP_CONFIG.apiPrefix}`);
+  console.log(`Connected to MongoDB: ${APP_CONFIG.mongoUri}`);
 });

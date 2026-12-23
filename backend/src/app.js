@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
+import { APP_CONFIG } from "./config/app.config.js";
+import { API_ROUTES } from "./config/routes.config.js";
 import authRoutes from "./routes/auth.routes.js";
 import storeRoutes from "./routes/store.routes.js";
 import ordersRoutes from "./routes/orders.routes.js";
@@ -18,17 +20,17 @@ import reportsSettingsRoutes from "./routes/reportsSettings.routes.js";
 
 export function createApp() {
   const app = express();
+  const prefix = APP_CONFIG.apiPrefix;
 
   const configuredOrigins = process.env.CORS_ORIGIN
     ? process.env.CORS_ORIGIN.split(",").map((s) => s.trim()).filter(Boolean)
     : [];
-  const localDevOrigin = /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?$/;
 
   app.use(
     cors({
       origin: (origin, cb) => {
         if (!origin) return cb(null, true);
-        if (configuredOrigins.includes(origin) || localDevOrigin.test(origin)) {
+        if (configuredOrigins.includes(origin) || APP_CONFIG.corsLocalOriginRegex.test(origin)) {
           return cb(null, true);
         }
         return cb(null, false);
@@ -36,9 +38,9 @@ export function createApp() {
       credentials: true,
     }),
   );
-  app.use(express.json({ limit: "2mb" }));
+  app.use(express.json({ limit: APP_CONFIG.jsonBodyLimit }));
 
-  app.get("/api/v1/health", (_req, res) => {
+  app.get(`${prefix}${API_ROUTES.health}`, (_req, res) => {
     res.json({
       success: true,
       service: "medistock-backend",
@@ -46,24 +48,24 @@ export function createApp() {
     });
   });
 
-  app.use("/api/v1/auth", authRoutes);
-  app.use("/api/v1/store", storeRoutes);
-  app.use("/api/v1/orders", ordersRoutes);
-  app.use("/api/v1/dashboard", dashboardRoutes);
-  app.use("/api/v1/medicines", medicinesRoutes);
-  app.use("/api/v1/batches", batchesRoutes);
-  app.use("/api/v1/alerts", alertsRoutes);
-  app.use("/api/v1/pos", salesRoutes);
-  app.use("/api/v1/sales", salesRoutes);
-  app.use("/api/v1/clinical", clinicalRoutes);
-  app.post("/api/v1/interactions/check", checkDdiHandler);
-  app.use("/api/v1/ocr", ocrRoutes);
-  app.use("/api/v1/suppliers", suppliersRoutes);
-  app.use("/api/v1/purchase-orders", purchaseOrdersRoutes);
-  app.use("/api/v1", analyticsRoutes);
-  app.use("/api/v1", reportsSettingsRoutes);
+  app.use(`${prefix}${API_ROUTES.auth}`, authRoutes);
+  app.use(`${prefix}${API_ROUTES.store}`, storeRoutes);
+  app.use(`${prefix}${API_ROUTES.orders}`, ordersRoutes);
+  app.use(`${prefix}${API_ROUTES.dashboard}`, dashboardRoutes);
+  app.use(`${prefix}${API_ROUTES.medicines}`, medicinesRoutes);
+  app.use(`${prefix}${API_ROUTES.batches}`, batchesRoutes);
+  app.use(`${prefix}${API_ROUTES.alerts}`, alertsRoutes);
+  app.use(`${prefix}${API_ROUTES.pos}`, salesRoutes);
+  app.use(`${prefix}${API_ROUTES.sales}`, salesRoutes);
+  app.use(`${prefix}${API_ROUTES.clinical}`, clinicalRoutes);
+  app.post(`${prefix}${API_ROUTES.interactionsCheck}`, checkDdiHandler);
+  app.use(`${prefix}${API_ROUTES.ocr}`, ocrRoutes);
+  app.use(`${prefix}${API_ROUTES.suppliers}`, suppliersRoutes);
+  app.use(`${prefix}${API_ROUTES.purchaseOrders}`, purchaseOrdersRoutes);
+  app.use(prefix, analyticsRoutes);
+  app.use(prefix, reportsSettingsRoutes);
 
-  app.use("/api/v1", (req, res) => {
+  app.use(prefix, (req, res) => {
     res.status(404).json({ success: false, message: `No route for ${req.method} ${req.originalUrl}` });
   });
 
