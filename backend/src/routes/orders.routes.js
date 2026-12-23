@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { BUSINESS_RULES } from "../config/app.config.js";
 import { Batch, Interaction, Medicine, OnlineOrder, Sale } from "../models/index.js";
 import { optionalAuth, requireAuth, requireRole } from "../middleware/auth.js";
 import { asyncHandler, HttpError } from "../utils/httpError.js";
@@ -88,7 +89,7 @@ router.post(
 
     const now = new Date();
     const ymd = isoDate(now).replace(/-/g, "");
-    const todayPrefix = `ORD-${ymd}-`;
+    const todayPrefix = `${BUSINESS_RULES.orderPrefix}${ymd}-`;
     const todayCount = await OnlineOrder.countDocuments({ orderNumber: { $regex: `^${todayPrefix}` } });
     const totalCount = await OnlineOrder.countDocuments();
     const txPrefix = paymentMethod === "BKASH" ? "BKS" : paymentMethod === "NAGAD" ? "NGD" : "CRD";
@@ -96,7 +97,7 @@ router.post(
     const order = await OnlineOrder.create({
       id: makeId("ord"),
       orderNumber: `${todayPrefix}${String(todayCount + 1).padStart(3, "0")}`,
-      pickupCode: `PK-${401 + totalCount}`,
+      pickupCode: `${BUSINESS_RULES.pickupCodePrefix}${BUSINESS_RULES.pickupCodeStart + totalCount}`,
       customerId: req.user?.id,
       customerName,
       customerPhone,
@@ -220,7 +221,7 @@ router.patch(
       order.paymentStatus = "PAID";
       if (!order.saleId) {
         const ymd = isoDate(new Date()).replace(/-/g, "");
-        const invPrefix = `INV-${ymd}-`;
+        const invPrefix = `${BUSINESS_RULES.invoicePrefix}${ymd}-`;
         const invCount = await Sale.countDocuments({ invoiceNumber: { $regex: `^${invPrefix}` } });
         const sale = await Sale.create({
           id: makeId("sale"),

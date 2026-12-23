@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { BUSINESS_RULES } from "../config/app.config.js";
 import { Batch, Medicine, PurchaseOrder, Supplier } from "../models/index.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 import { asyncHandler, HttpError } from "../utils/httpError.js";
@@ -51,7 +52,7 @@ router.post(
       idx += 1;
       const po = await PurchaseOrder.create({
         id: makeId("po"),
-        poNumber: `PO-${ymd}-${1000 + baseCount + idx}`,
+        poNumber: `${BUSINESS_RULES.poPrefix}${ymd}-${1000 + baseCount + idx}`,
         supplierId: sid,
         supplierName: supMap[sid]?.name ?? "",
         status: "DRAFT",

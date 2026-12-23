@@ -1,10 +1,12 @@
+import { BUSINESS_RULES } from "../config/app.config.js";
 import { daysUntil } from "./dates.js";
 
 export function expiryTier(days) {
+  const { d30, d60, d90 } = BUSINESS_RULES.expiryTiers;
   if (days < 0) return "EXPIRED";
-  if (days <= 30) return "D30";
-  if (days <= 60) return "D60";
-  if (days <= 90) return "D90";
+  if (days <= d30) return "D30";
+  if (days <= d60) return "D60";
+  if (days <= d90) return "D90";
   return "HEALTHY";
 }
 

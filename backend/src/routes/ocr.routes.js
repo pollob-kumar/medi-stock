@@ -1,5 +1,6 @@
 import { Router } from "express";
 import multer from "multer";
+import { BUSINESS_RULES } from "../config/app.config.js";
 import { Batch, Medicine } from "../models/index.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 import { asyncHandler, HttpError } from "../utils/httpError.js";
@@ -8,9 +9,9 @@ import { computeStockForMedicine } from "../utils/inventory.js";
 const router = Router();
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: BUSINESS_RULES.ocrMaxBytes },
   fileFilter: (_req, file, cb) => {
-    if (["image/jpeg", "image/png", "image/jpg"].includes(file.mimetype)) cb(null, true);
+    if (BUSINESS_RULES.ocrAllowedMimeTypes.includes(file.mimetype)) cb(null, true);
     else cb(new HttpError(415, "Only JPG and PNG images are supported"));
   },
 });
