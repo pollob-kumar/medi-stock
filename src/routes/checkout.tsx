@@ -5,18 +5,16 @@ import {
   ArrowLeft,
   AlertTriangle,
   CheckCircle2,
-  CreditCard,
   MapPin,
   PackageCheck,
   ShieldCheck,
-  Smartphone,
-  Wallet,
   Minus,
   Plus,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { StorefrontShell } from "@/components/store/StorefrontShell";
+import { PAYMENT_OPTIONS, SITE_ROUTES } from "@/config/site.config";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,13 +31,6 @@ export const Route = createFileRoute("/checkout")({
   head: () => pageHead("Checkout & Payment", "Complete your payment so MediStock can pack your medicines ready for express pickup."),
   component: CheckoutPage,
 });
-
-const PAYMENT_OPTIONS: { id: PaymentMethod; label: string; sub: string; icon: typeof Smartphone }[] = [
-  { id: "BKASH", label: "bKash", sub: "Instant mobile wallet payment", icon: Smartphone },
-  { id: "NAGAD", label: "Nagad", sub: "Instant mobile wallet payment", icon: Smartphone },
-  { id: "CARD", label: "Card", sub: "Visa / Mastercard / Nexus", icon: CreditCard },
-  { id: "CASH", label: "Pay at Pickup", sub: "Reserve packet & pay at counter", icon: Wallet },
-];
 
 function CheckoutPage() {
   const user = useUser();
@@ -118,7 +109,7 @@ function CheckoutPage() {
   return (
     <StorefrontShell>
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        <Link to="/" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#059669]">
+        <Link to="/" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary">
           <ArrowLeft className="h-4 w-4" />
           Continue shopping medicines
         </Link>
@@ -132,7 +123,7 @@ function CheckoutPage() {
           <div className="mt-8 rounded-xl border border-slate-200 bg-white py-16 text-center">
             <p className="font-medium text-slate-900">Your cart is empty</p>
             <p className="mt-1 text-sm text-slate-500">Add medicines from the catalog before checking out.</p>
-            <Button asChild className="mt-4 bg-[#059669] hover:bg-[#047857]">
+            <Button asChild className="mt-4 bg-primary hover:bg-primary-hover">
               <Link to="/">Browse Medicines</Link>
             </Button>
           </div>
@@ -149,7 +140,7 @@ function CheckoutPage() {
                     <Button type="button" size="sm" variant="outline" asChild className="bg-white">
                       <Link to="/login" search={{ redirect: "/checkout" }}>Login</Link>
                     </Button>
-                    <Button type="button" size="sm" asChild className="bg-[#059669] hover:bg-[#047857]">
+                    <Button type="button" size="sm" asChild className="bg-primary hover:bg-primary-hover">
                       <Link to="/signup" search={{ redirect: "/checkout" }}>Sign up</Link>
                     </Button>
                   </div>
@@ -159,7 +150,7 @@ function CheckoutPage() {
               {/* Pickup Location */}
               <section className="rounded-xl border border-slate-200 bg-white p-5">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[#059669]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-primary">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
@@ -245,11 +236,11 @@ function CheckoutPage() {
                       className={cn(
                         "flex items-start gap-3 rounded-lg border p-3.5 text-left transition-all",
                         payMethod === opt.id
-                          ? "border-[#059669] bg-emerald-50/70 ring-1 ring-[#059669]"
+                          ? "border-primary bg-emerald-50/70 ring-1 ring-primary"
                           : "border-slate-200 hover:bg-slate-50",
                       )}
                     >
-                      <opt.icon className={cn("mt-0.5 h-5 w-5", payMethod === opt.id ? "text-[#059669]" : "text-slate-400")} />
+                      <opt.icon className={cn("mt-0.5 h-5 w-5", payMethod === opt.id ? "text-primary" : "text-slate-400")} />
                       <div>
                         <div className="text-sm font-semibold text-slate-900">{opt.label}</div>
                         <div className="text-xs text-slate-500">{opt.sub}</div>
@@ -324,14 +315,14 @@ function CheckoutPage() {
                 </div>
                 <div className="flex justify-between border-t pt-2.5 text-lg font-bold text-slate-900">
                   <dt>Net Payable</dt>
-                  <dd className="text-[#059669]">{fmtTk(net)}</dd>
+                  <dd className="text-primary">{fmtTk(net)}</dd>
                 </div>
               </dl>
 
               <Button
                 type="submit"
                 disabled={placeOrder.isPending || (hasDdi && !ddiAck)}
-                className="mt-5 h-11 w-full rounded-lg bg-[#059669] text-sm font-semibold text-white hover:bg-[#047857]"
+                className="mt-5 h-11 w-full rounded-lg bg-primary text-sm font-semibold text-white hover:bg-primary-hover"
               >
                 <PackageCheck className="mr-2 h-4 w-4" />
                 {placeOrder.isPending
@@ -342,11 +333,11 @@ function CheckoutPage() {
               </Button>
 
               <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
+                <ShieldCheck className="h-3.5 w-3.5 text-primary" />
                 <span>FEFO batch reserved instantly on order</span>
               </div>
               <div className="mt-1 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
                 <span>Receive Pickup Token immediately</span>
               </div>
             </aside>

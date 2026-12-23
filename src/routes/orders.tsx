@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, Clock, Package, PackageCheck, Search, XCircle, MapPin, ArrowLeft } from "lucide-react";
 import { StorefrontShell } from "@/components/store/StorefrontShell";
+import { SITE_ROUTES } from "@/config/site.config";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
@@ -63,7 +64,7 @@ function OrdersPage() {
   return (
     <StorefrontShell>
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
-        <Link to="/" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#059669]">
+        <Link to="/" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary">
           <ArrowLeft className="h-4 w-4" />
           Back to MediStock Store
         </Link>
@@ -99,7 +100,7 @@ function OrdersPage() {
               className="pl-9"
             />
           </div>
-          <Button type="submit" className="bg-[#059669] hover:bg-[#047857]">
+          <Button type="submit" className="bg-primary hover:bg-primary-hover">
             Track Order
           </Button>
           {trackQuery && (
@@ -120,7 +121,7 @@ function OrdersPage() {
         <div className="mt-6 space-y-5">
           {!user && !trackQuery && (
             <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-              <PackageCheck className="mx-auto h-10 w-10 text-[#059669]" />
+              <PackageCheck className="mx-auto h-10 w-10 text-primary" />
               <h2 className="mt-3 font-display text-xl font-semibold text-slate-900">Sign in or enter your Pickup Token</h2>
               <p className="mt-1 text-sm text-slate-500">
                 Enter your phone number or pickup token above (try <span className="num font-semibold text-slate-700">PK-401</span>), or sign in to see all your orders.
@@ -129,7 +130,7 @@ function OrdersPage() {
                 <Button asChild variant="outline">
                   <Link to="/login" search={{ redirect: "/orders" }}>Login</Link>
                 </Button>
-                <Button asChild className="bg-[#059669] hover:bg-[#047857]">
+                <Button asChild className="bg-primary hover:bg-primary-hover">
                   <Link to="/signup" search={{ redirect: "/orders" }}>Sign up</Link>
                 </Button>
               </div>
@@ -143,7 +144,7 @@ function OrdersPage() {
               <p className="mt-1 text-sm text-slate-500">
                 {trackQuery ? `No order matched “${trackQuery}”.` : "You haven't placed an online pickup order yet."}
               </p>
-              <Button asChild className="mt-4 bg-[#059669] hover:bg-[#047857]">
+              <Button asChild className="mt-4 bg-primary hover:bg-primary-hover">
                 <Link to="/">Order Medicines Now</Link>
               </Button>
             </div>
@@ -157,7 +158,7 @@ function OrdersPage() {
                 {/* Header */}
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 bg-slate-50/70 px-5 py-4">
                   <div className="flex flex-wrap items-center gap-3">
-                    <div className="rounded-lg bg-[#059669] px-3 py-1.5 text-white">
+                    <div className="rounded-lg bg-primary px-3 py-1.5 text-white">
                       <div className="text-[10px] uppercase tracking-wider text-emerald-100">Pickup Token</div>
                       <div className="num text-lg font-bold leading-tight">{order.pickupCode}</div>
                     </div>
@@ -198,7 +199,7 @@ function OrdersPage() {
                           <div key={s.status} className="flex flex-col items-center text-center">
                             <div className={cn(
                               "flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors",
-                              done ? "bg-[#059669] text-white" : "bg-slate-100 text-slate-400",
+                              done ? "bg-primary text-white" : "bg-slate-100 text-slate-400",
                               current && order.orderStatus !== "PICKED_UP" && "ring-4 ring-emerald-100",
                             )}>
                               {done ? <CheckCircle2 className="h-4 w-4" /> : idx + 1}
@@ -238,7 +239,7 @@ function OrdersPage() {
                   <div className="flex flex-col justify-between rounded-lg bg-slate-50 p-4 text-sm">
                     <div className="space-y-2">
                       <div className="flex items-start gap-2 text-xs text-slate-600">
-                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#059669]" />
+                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
                         <span>
                           <b className="text-slate-900">{settings.data?.pharmacyName ?? "MediStock"}</b>
                           <br />
@@ -247,7 +248,7 @@ function OrdersPage() {
                       </div>
                       {order.packedBy && (
                         <div className="flex items-center gap-2 text-xs text-slate-600">
-                          <Clock className="h-3.5 w-3.5 text-[#059669]" />
+                          <Clock className="h-3.5 w-3.5 text-primary" />
                           <span>Packed by {order.packedBy}</span>
                         </div>
                       )}
@@ -257,7 +258,7 @@ function OrdersPage() {
                     </div>
                     <div className="mt-4 border-t border-slate-200 pt-3 flex items-baseline justify-between">
                       <span className="text-xs font-medium text-slate-600">Net Total</span>
-                      <span className="num text-lg font-bold text-[#059669]">{fmtTk(order.netPayable)}</span>
+                      <span className="num text-lg font-bold text-primary">{fmtTk(order.netPayable)}</span>
                     </div>
                   </div>
                 </div>

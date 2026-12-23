@@ -1,5 +1,6 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
+import { APP_CONFIG } from "../config/app.config.js";
 import { RevokedToken, User } from "../models/index.js";
 import { requireAuth, requireRole, sanitizeUser, signToken } from "../middleware/auth.js";
 import { asyncHandler, HttpError } from "../utils/httpError.js";
@@ -37,7 +38,7 @@ router.post(
     if (await User.exists({ email })) {
       throw new HttpError(409, "An account with this email already exists");
     }
-    const passwordHash = await bcrypt.hash(password, 10);
+    const passwordHash = await bcrypt.hash(password, APP_CONFIG.bcryptRounds);
     const created = await User.create({
       id: makeId("u"),
       name,
@@ -85,7 +86,7 @@ router.post(
     if (!name || !email) throw new HttpError(422, "name and email are required");
     if (await User.exists({ email })) throw new HttpError(409, "Email already registered");
 
-    const passwordHash = await bcrypt.hash(password, 10);
+    const passwordHash = await bcrypt.hash(password, APP_CONFIG.bcryptRounds);
     const created = await User.create({ id: makeId("u"), name, email, phone, role, passwordHash });
     res.status(201).json({ success: true, user: sanitizeUser(created) });
   }),

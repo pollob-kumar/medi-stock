@@ -15,6 +15,7 @@ dist-ssr
 .tanstack/**
 .nitro
 .local
+.lovable
 backend/node_modules
 
 # Wrangler / Cloudflare

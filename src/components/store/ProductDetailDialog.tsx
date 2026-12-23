@@ -47,9 +47,9 @@ export function ProductDetailDialog({
         </DialogHeader>
 
         <div className="grid gap-6 sm:grid-cols-[200px_1fr]">
-          <div className="relative flex items-center justify-center rounded-xl bg-emerald-50/70 p-4">
+          <div className="relative flex items-center justify-center rounded-xl bg-surface-mint p-4">
             {product.discountPercent > 0 && (
-              <span className="num absolute left-3 top-3 rounded-md bg-rose-600 px-2 py-0.5 text-[11px] font-bold text-white">
+              <span className="num absolute left-3 top-3 rounded-md bg-badge-discount px-2 py-0.5 text-[11px] font-bold text-white">
                 {product.discountPercent}% OFF
               </span>
             )}
@@ -66,7 +66,7 @@ export function ProductDetailDialog({
                   Prescription medicine
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-1 font-medium text-emerald-700">
+                <span className="inline-flex items-center gap-1 rounded-md bg-accent px-2 py-1 font-medium text-accent-foreground">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   OTC Available
                 </span>
@@ -74,7 +74,7 @@ export function ProductDetailDialog({
             </div>
 
             <div className="flex items-baseline gap-2.5">
-              <span className="num text-2xl font-bold text-[#059669]">{fmtTk(product.unitPrice)}</span>
+              <span className="num text-2xl font-bold text-primary">{fmtTk(product.unitPrice)}</span>
               {product.discountPercent > 0 && (
                 <span className="num text-sm text-slate-400 line-through">{fmtTk(product.mrpPrice)}</span>
               )}
@@ -84,7 +84,7 @@ export function ProductDetailDialog({
             <div className="grid grid-cols-2 gap-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-xs">
               <div>
                 <div className="text-slate-500">Availability</div>
-                <div className={cn("num mt-0.5 font-semibold", inStock ? "text-emerald-700" : "text-rose-600")}>
+                <div className={cn("num mt-0.5 font-semibold", inStock ? "text-primary" : "text-critical")}>
                   {inStock ? `${product.totalStock} units ready` : "Out of stock"}
                 </div>
               </div>
@@ -122,7 +122,7 @@ export function ProductDetailDialog({
                   </button>
                 </div>
                 <Button
-                  className="h-10 flex-1 rounded-lg bg-[#059669] text-white hover:bg-[#047857]"
+                  className="h-10 flex-1 rounded-lg bg-primary text-primary-foreground hover:bg-primary-hover"
                   onClick={() => {
                     addToCart(product, qty);
                     toast.success(`Added ${qty} × ${product.brandName} to cart`);
@@ -144,7 +144,7 @@ export function ProductDetailDialog({
         {subs.data && subs.data.substitutes.length > 0 && (
           <div className="mt-2 border-t pt-4">
             <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-              <Repeat className="h-3.5 w-3.5 text-[#059669]" />
+              <Repeat className="h-3.5 w-3.5 text-primary" />
               Same-Generic Alternatives in Stock ({product.genericName} {product.strength})
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -155,8 +155,8 @@ export function ProductDetailDialog({
                     <div className="text-slate-500">{s.manufacturer} · {s.totalStock} in stock</div>
                   </div>
                   <div className="text-right">
-                    <div className="num font-semibold text-[#059669]">{fmtTk(s.unitPrice)}</div>
-                    <div className={cn("num text-[10px]", s.priceDiff <= 0 ? "text-emerald-600" : "text-amber-600")}>
+                    <div className="num font-semibold text-primary">{fmtTk(s.unitPrice)}</div>
+                    <div className={cn("num text-[10px]", s.priceDiff <= 0 ? "text-primary" : "text-warning")}>
                       {s.priceDiff === 0 ? "Same price" : s.priceDiff < 0 ? `${fmtTk(Math.abs(s.priceDiff))} cheaper` : `+${fmtTk(s.priceDiff)}`}
                     </div>
                   </div>

@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
+import { APP_CONFIG } from "./app.config.js";
 
-export async function connectDb(uri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/mediStock") {
+export async function connectDb(uri = APP_CONFIG.mongoUri) {
   mongoose.set("strictQuery", true);
   await mongoose.connect(uri);
   return mongoose.connection;

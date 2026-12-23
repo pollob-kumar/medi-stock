@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { DEFAULT_PHARMACY } from "../config/app.config.js";
 import { Batch, Medicine, ResolvedAlert, Settings, Supplier } from "../models/index.js";
 import { daysUntil } from "./dates.js";
 import { expiryTier } from "./fefo.js";
@@ -51,15 +52,7 @@ export function toStoreProduct(m, batches) {
 export async function getSettingsDoc() {
   let s = await Settings.findOne({ key: "default" }).lean();
   if (!s) {
-    s = {
-      pharmacyName: "Shifa Community Pharmacy",
-      branch: "Dhanmondi 27",
-      address: "House 41, Road 16 (old 27), Dhanmondi, Dhaka 1209",
-      phone: "01911-224466",
-      vatRate: 0,
-      lowStockMultiplier: 1,
-      dlNumber: "DL-DHK-04812",
-    };
+    s = { ...DEFAULT_PHARMACY };
   } else {
     delete s._id;
     delete s.key;

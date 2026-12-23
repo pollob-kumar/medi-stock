@@ -1,20 +1,23 @@
+import { BUSINESS_RULES } from "../config/app.config.js";
 import { addDays } from "./dates.js";
 
 export function classifyAbc(items) {
-  const sorted = [...items].sort((a, b) => b.revenue - a.revenue);
+  const { a, b } = BUSINESS_RULES.abcThresholds;
+  const sorted = [...items].sort((x, y) => y.revenue - x.revenue);
   const total = sorted.reduce((s, x) => s + x.revenue, 0) || 1;
   let cum = 0;
   const out = {};
   for (const it of sorted) {
     const shareBefore = cum / total;
-    out[it.id] = shareBefore < 0.7 ? "A" : shareBefore < 0.9 ? "B" : "C";
+    out[it.id] = shareBefore < a ? "A" : shareBefore < b ? "B" : "C";
     cum += it.revenue;
   }
   return out;
 }
 
 export function classifyXyz(cv) {
-  return cv <= 0.25 ? "X" : cv <= 0.5 ? "Y" : "Z";
+  const { x, y } = BUSINESS_RULES.xyzThresholds;
+  return cv <= x ? "X" : cv <= y ? "Y" : "Z";
 }
 
 export function coefficientOfVariation(values) {

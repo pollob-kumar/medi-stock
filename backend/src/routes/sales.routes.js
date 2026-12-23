@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { BUSINESS_RULES } from "../config/app.config.js";
 import { Batch, Interaction, Medicine, Sale } from "../models/index.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 import { asyncHandler, HttpError } from "../utils/httpError.js";
@@ -88,7 +89,7 @@ router.post(
     const discount = Number(req.body?.discount ?? 0);
     const now = new Date();
     const ymd = isoDate(now).replace(/-/g, "");
-    const invPrefix = `INV-${ymd}-`;
+    const invPrefix = `${BUSINESS_RULES.invoicePrefix}${ymd}-`;
     const count = (await Sale.countDocuments({ invoiceNumber: { $regex: `^${invPrefix}` } })) + 1;
 
     const sale = await Sale.create({

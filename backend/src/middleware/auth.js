@@ -1,12 +1,15 @@
 import crypto from "node:crypto";
 import jwt from "jsonwebtoken";
+import { APP_CONFIG } from "../config/app.config.js";
 import { RevokedToken, User } from "../models/index.js";
 import { HttpError } from "../utils/httpError.js";
 
 const getSecret = () => process.env.JWT_SECRET || "medistock-local-dev-jwt-secret";
 
 export function signToken(user) {
-  return jwt.sign({ sub: user.id, role: user.role, jti: crypto.randomUUID() }, getSecret(), { expiresIn: "7d" });
+  return jwt.sign({ sub: user.id, role: user.role, jti: crypto.randomUUID() }, getSecret(), {
+    expiresIn: APP_CONFIG.jwtExpiresIn,
+  });
 }
 
 export function sanitizeUser(u) {
