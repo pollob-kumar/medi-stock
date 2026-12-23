@@ -30,13 +30,20 @@ How to Run Locally
 
 Open two terminals in e:\munni_project\api-ready-website-studio:
 
-```sh
-Start the Express + MongoDB API:powershell
-npm run dev:backend
-
 Start the frontend: powershell
+```sh
+npm i
 npm run dev
 ```
+
+Start the Express + MongoDB API:powershell
+```sh
+cd backend
+npm i
+npm run dev
+```
+
+
 (In the staff sidebar footer, API status will show live backend instead of demo server.)
 
 
