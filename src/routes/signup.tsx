@@ -5,6 +5,8 @@ import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { setSession } from "@/lib/auth";
+import { AuthHeroPanel } from "@/components/shared/AuthHeroPanel";
+import { AUTH_CONFIG, SITE_ROUTES } from "@/config/site.config";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,6 +24,7 @@ function Signup() {
   const { redirect } = Route.useSearch();
   const [form, setForm] = useState({ name: "", phone: "", email: "", password: "", confirm: "" });
   const [err, setErr] = useState<string | null>(null);
+  const cfg = AUTH_CONFIG.signup;
 
   const signup = useMutation({
     mutationFn: () =>
@@ -34,9 +37,9 @@ function Signup() {
     onSuccess: (r) => {
       setSession(r.token, r.user);
       toast.success(`Welcome to MediStock, ${r.user.name}`);
-      if (redirect === "/checkout") navigate({ to: "/checkout" });
-      else if (redirect === "/orders") navigate({ to: "/orders" });
-      else navigate({ to: "/" });
+      if (redirect === SITE_ROUTES.checkout) navigate({ to: SITE_ROUTES.checkout });
+      else if (redirect === SITE_ROUTES.orders) navigate({ to: SITE_ROUTES.orders });
+      else navigate({ to: SITE_ROUTES.home });
     },
   });
 
@@ -55,41 +58,23 @@ function Signup() {
   };
 
   return (
-    <div className="grid min-h-screen bg-[#F7FAF9] lg:grid-cols-[1.1fr_1fr]">
-      <section className="relative hidden flex-col justify-between bg-gradient-to-br from-emerald-950 via-emerald-800 to-[#059669] p-12 text-white lg:flex">
-        <Link to="/" className="flex items-center gap-2.5 hover:opacity-90">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#059669] shadow-sm">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-              <rect x="10" y="4" width="4" height="16" rx="1" />
-              <rect x="4" y="10" width="16" height="4" rx="1" />
-            </svg>
-          </span>
-          <span className="font-display text-2xl font-bold tracking-tight">MediStock</span>
-        </Link>
-        <div>
-          <p className="font-display text-[42px] font-bold leading-[1.08] tracking-tight">
-            Your medicines packed<br />before you step in.
-          </p>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-emerald-100/90">
-            Register once to save your phone number, pay online in seconds, and track live packing status with your Express Pickup Token.
-          </p>
-        </div>
-        <dl className="num grid grid-cols-3 gap-6 border-t border-white/20 pt-6 text-xs">
-          <div><dt className="text-emerald-200">Wait time</dt><dd className="mt-1 font-semibold">0 min queue</dd></div>
-          <div><dt className="text-emerald-200">Payments</dt><dd className="mt-1 font-semibold">bKash · Nagad · Card</dd></div>
-          <div><dt className="text-emerald-200">Tracking</dt><dd className="mt-1 font-semibold">Live status</dd></div>
-        </dl>
-      </section>
+    <div className="grid min-h-screen bg-background lg:grid-cols-[1.1fr_1fr]">
+      <AuthHeroPanel
+        titleLine1={cfg.heroTitleLine1}
+        titleLine2={cfg.heroTitleLine2}
+        subtitle={cfg.heroSubtitle}
+        stats={cfg.stats}
+      />
 
       <section className="flex items-center justify-center px-6 py-10">
         <form className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-7 shadow-xs" onSubmit={handleSubmit}>
-          <Link to="/" className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground">
+          <Link to={SITE_ROUTES.home} className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to MediStock Store
           </Link>
-          <div className="eyebrow">Customer registration</div>
-          <h1 className="mt-2 font-display text-3xl font-semibold">Create account</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Order medicines online & track your pickup packets.</p>
+          <div className="eyebrow">{cfg.eyebrow}</div>
+          <h1 className="mt-2 font-display text-3xl font-semibold">{cfg.title}</h1>
+          <p className="mt-1 text-sm text-muted-foreground">{cfg.subtitle}</p>
 
           <div className="mt-7 space-y-3.5">
             <div className="space-y-1.5">
@@ -149,14 +134,14 @@ function Signup() {
               <p className="text-sm text-critical">{err ?? signup.error?.message}</p>
             )}
 
-            <Button type="submit" className="w-full bg-[#059669] hover:bg-[#047857]" disabled={signup.isPending}>
+            <Button type="submit" className="w-full bg-primary hover:bg-primary-hover" disabled={signup.isPending}>
               {signup.isPending ? "Creating account…" : "Create customer account"}
             </Button>
           </div>
 
           <p className="mt-5 text-center text-sm text-muted-foreground">
             Already have an account?{" "}
-            <Link to="/login" search={redirect ? { redirect } : {}} className="font-medium text-[#059669] hover:underline">
+            <Link to={SITE_ROUTES.login} search={redirect ? { redirect } : {}} className="font-medium text-primary hover:underline">
               Sign in
             </Link>
           </p>
