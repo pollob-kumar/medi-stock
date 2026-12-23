@@ -19,6 +19,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -32,6 +33,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-surface-mint: var(--surface-mint);
+  --color-surface-mint-hover: var(--surface-mint-hover);
+  --color-hero-from: var(--hero-from);
+  --color-hero-via: var(--hero-via);
+  --color-hero-to: var(--hero-to);
+  --color-badge-discount: var(--badge-discount);
   --color-critical: var(--critical);
   --color-critical-soft: var(--critical-soft);
   --color-warning: var(--warning);
@@ -60,6 +67,9 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* ============================================================================
+   GLOBAL THEME COLORS — Change colors here to update Storefront & Admin UI
+   ============================================================================ */
 :root {
   --radius: 0.5rem;
   --background: #F7FAF9;
@@ -69,8 +79,20 @@
   --card-foreground: #0F172A;
   --popover: #FFFFFF;
   --popover-foreground: #0F172A;
+
+  /* Primary Brand Accent (Emerald) */
   --primary: #059669;
+  --primary-hover: #047857;
   --primary-foreground: #FFFFFF;
+
+  /* Soft Surfaces & Hero Gradient */
+  --surface-mint: #EFF6F3;
+  --surface-mint-hover: #E6F3EE;
+  --hero-from: #064E3B;
+  --hero-via: #065F46;
+  --hero-to: #059669;
+  --badge-discount: #E11D48;
+
   --secondary: #EFF6F3;
   --secondary-foreground: #064E3B;
   --muted: #F1F5F9;
@@ -82,6 +104,8 @@
   --border: #E2E8F0;
   --input: #CBD5E1;
   --ring: #059669;
+
+  /* Clinical & Expiry Status Tokens */
   --critical: #E11D48;
   --critical-soft: #FFF1F2;
   --warning: #D97706;
@@ -90,6 +114,8 @@
   --notice-soft: #FEFCE8;
   --healthy: #059669;
   --healthy-soft: #ECFDF5;
+
+  /* Ink & Sidebar Tokens */
   --ink: #064E3B;
   --ink-foreground: #FFFFFF;
   --ink-muted: #A7F3D0;
